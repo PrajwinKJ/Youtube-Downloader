@@ -1,4 +1,4 @@
-yt_dlp
+yt_dlp>=2026.03.13
 fastapi
 uvicorn[standard]
 pydantic
