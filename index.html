@@ -3,42 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="A fast and simple YouTube video downloader. Paste a URL, choose quality, and download instantly."/>
-  <title>YT Downloader</title>
+  <meta name="description" content="Youtube Downloader"/>
+  <title>Youtube Downloader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
 </head>
 <body>
-  <!-- Animated background blobs -->
-  <div class="bg-blob blob-1"></div>
-  <div class="bg-blob blob-2"></div>
-  <div class="bg-blob blob-3"></div>
+
+  <div class="noise"></div>
 
   <div class="container">
+
     <!-- Header -->
     <header class="header">
       <div class="logo">
         <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z" fill="#FF0000"/>
-            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v13"/>
+            <path d="M7 11l5 5 5-5"/>
+            <path d="M5 20h14"/>
           </svg>
         </div>
-        <span class="logo-text">YT<span class="logo-accent">Downloader</span></span>
+        <span class="logo-text">Youtube<span class="logo-accent">Downloader</span></span>
       </div>
-      <p class="tagline">Download YouTube videos in seconds</p>
+      <p class="tagline">link idd. Baaki njaan nokkaamm </p>
     </header>
 
     <!-- Main Card -->
     <main class="card" id="main-card">
-      <!-- URL Input Section -->
+
+      <!-- URL Input -->
       <section class="input-section">
-        <label class="input-label" for="url-input">Video URL</label>
+        <label class="input-label" for="url-input">Paste the link</label>
         <div class="input-wrapper">
           <span class="input-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
             </svg>
@@ -47,12 +48,12 @@
             id="url-input"
             type="url"
             class="url-input"
-            placeholder="https://www.youtube.com/watch?v=..."
+            placeholder="YouTube link idd"
             autocomplete="off"
             spellcheck="false"
           />
-          <button class="paste-btn" id="paste-btn" title="Paste from clipboard">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button class="paste-btn" id="paste-btn" title="Paste cheyyu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
               <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
             </svg>
@@ -60,14 +61,13 @@
         </div>
       </section>
 
-      <!-- Format & Quality Options -->
+      <!-- Format & Quality -->
       <section class="options-section">
-        <!-- Format Toggle -->
         <div class="option-group">
-          <label class="option-label">Format</label>
+          <label class="option-label">file</label>
           <div class="toggle-group" id="format-toggle">
             <button class="toggle-btn active" data-value="video">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
                 <path d="M16 3l-4 4-4-4"/>
               </svg>
@@ -76,22 +76,21 @@
           </div>
         </div>
 
-        <!-- Quality Selector -->
         <div class="option-group" id="quality-group">
-          <label class="option-label">Quality</label>
+          <label class="option-label">quality</label>
           <div class="select-wrapper">
             <select class="quality-select" id="quality-select">
-              <option value="best">Best Available</option>
-              <option value="2160">4K · 2160p</option>
-              <option value="1440">2K · 1440p</option>
-              <option value="1080" selected>Full HD · 1080p</option>
-              <option value="720">HD · 720p</option>
+              <option value="best">best it select cheytho</option>
+              <option value="2160">4K</option>
+              <option value="1440">2K</option>
+              <option value="1080" selected>1080p</option>
+              <option value="720">720p</option>
               <option value="480">480p</option>
               <option value="360">360p</option>
               <option value="240">240p</option>
             </select>
             <span class="select-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"/>
               </svg>
             </span>
@@ -102,48 +101,102 @@
       <!-- Download Button -->
       <button class="download-btn" id="download-btn">
         <span class="btn-content" id="btn-content">
-          <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span>Download</span>
+          <span>ivde njekk</span>
         </span>
         <span class="btn-loader" id="btn-loader" hidden>
-          <span class="spinner"></span>
-          <span>Fetching...</span>
         </span>
       </button>
 
-      <!-- Status / Result Area -->
+      <!-- Status Area -->
       <div class="status-area" id="status-area" hidden>
         <!-- Filled by JS -->
       </div>
     </main>
 
-    <!-- How it works -->
+    <!-- "How it works" — disguised as friendly gossip -->
     <section class="how-it-works">
-      <h2 class="section-title">How it works</h2>
+      <p class="section-title">how it works</p>
       <div class="steps">
+
         <div class="step">
-          <div class="step-num">1</div>
-          <p>Paste a YouTube URL</p>
+          <div class="step-icon-wrap">
+            <div class="step-icon step-icon--paste">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <span class="step-badge">1</span>
+          </div>
+          <p class="step-label">Link copy cheyya<br/><em>ivde paste cheyya</em></p>
         </div>
-        <div class="step-divider"></div>
+
+        <div class="step-arrow">
+          <svg width="36" height="18" viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 9 Q9 2 18 9 Q27 16 36 9" stroke="url(#ag1)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M30 5 L36 9 L30 13" stroke="url(#ag1)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="ag1" x1="0" y1="0" x2="36" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ba783c"/>
+                <stop offset="100%" stop-color="#c49060"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
         <div class="step">
-          <div class="step-num">2</div>
-          <p>Choose format & quality</p>
+          <div class="step-icon-wrap">
+            <div class="step-icon step-icon--quality">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M8.46 8.46a5 5 0 0 0 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                <path d="M4.93 4.93a10 10 0 0 0 0 14.14"/>
+              </svg>
+            </div>
+            <span class="step-badge">2</span>
+          </div>
+          <p class="step-label">Quality select cheyya<br/><em></em></p>
         </div>
-        <div class="step-divider"></div>
+
+        <div class="step-arrow">
+          <svg width="36" height="18" viewBox="0 0 36 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 9 Q9 16 18 9 Q27 2 36 9" stroke="url(#ag2)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M30 5 L36 9 L30 13" stroke="url(#ag2)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="ag2" x1="0" y1="0" x2="36" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c49060"/>
+                <stop offset="100%" stop-color="#7a9e6a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
         <div class="step">
-          <div class="step-num">3</div>
-          <p>Hit Download & done!</p>
+          <div class="step-icon-wrap">
+            <div class="step-icon step-icon--download">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <span class="step-badge">3</span>
+          </div>
+          <p class="step-label">Button adikkua<br/><em></em></p>
         </div>
+
       </div>
     </section>
 
     <footer class="footer">
-      <p>For personal use only · Respect copyright laws</p>
+      <p>Personal use only</p>
     </footer>
   </div>
 

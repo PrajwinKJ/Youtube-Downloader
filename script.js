@@ -5,7 +5,7 @@
    Expected JSON response: { success, message, filename? }
 ───────────────────────────────────────────────────────────── */
 
-const API_ENDPOINT = '/download';   // ← adjust if your backend uses a different route
+const API_ENDPOINT = '/download';   // streams directly to the browser — no server-side save
 
 /* ─── Element refs ── */
 const urlInput      = document.getElementById('url-input');
@@ -77,7 +77,7 @@ async function handleDownload() {
   }
 
   setLoading(true);
-  showStatus('info', 'Fetching video…', 'Sending request to the backend, please wait.', true);
+  showStatus('info', 'Processing…', 'This may take a minute — fetching and encoding your video.', true);
 
   const payload = {
     url,
@@ -92,12 +92,33 @@ async function handleDownload() {
       body:    JSON.stringify(payload),
     });
 
-    const data = await res.json().catch(() => ({ success: false, message: 'Unexpected server response.' }));
+    if (res.ok) {
+      // Response is a raw file stream — convert to a Blob and trigger download
+      const blob = await res.blob();
 
-    if (res.ok && data.success) {
-      const filename = data.filename ?? 'your video';
-      showStatus('success', 'Download complete!', `"${filename}" was saved successfully.`);
+      // Read the filename from the Content-Disposition header
+      const disposition = res.headers.get('Content-Disposition') ?? '';
+      const nameMatch   = disposition.match(/filename="([^"]+)"/);
+      const filename    = nameMatch ? nameMatch[1] : 'video.mp4';
+
+      // Read the human-readable title from our custom header (URL-encoded on the server)
+      const rawTitle = res.headers.get('X-Video-Title') ?? '';
+      const title = rawTitle ? decodeURIComponent(rawTitle) : filename;
+
+      // Create a temporary anchor, click it silently, then clean up
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor    = document.createElement('a');
+      anchor.href     = objectUrl;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(objectUrl);
+
+      showStatus('success', 'Download complete!', `"${title}" is being saved by your browser.`);
     } else {
+      // Error responses are JSON: { success: false, message: "..." }
+      const data = await res.json().catch(() => ({ message: `Server error ${res.status}.` }));
       showStatus('error', 'Download failed', data.message ?? `Server returned status ${res.status}.`);
     }
   } catch (err) {
