@@ -47,11 +47,20 @@ def download(data: Data):
     tmpdir = tempfile.mkdtemp()
 
     ydl_opts = {
-        "format": fmt,
-        "outtmpl": os.path.join(tmpdir, "%(title)s.%(ext)s"),
-        "merge_output_format": "mp4",
-        "quiet": True,
+    "format": fmt,
+    "outtmpl": os.path.join(tmpdir, "%(title)s.%(ext)s"),
+    "merge_output_format": "mp4",
+    "quiet": True,
+    "extractor_args": {
+        "youtube": {
+            "player_client": ["android"]
+        }
+    },
+    "http_headers": {
+        "User-Agent": "Mozilla/5.0"
     }
+}
+
 
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
