@@ -3,3 +3,4 @@ downloads/
 *.mp4
 *.webm
 __pycache__
+cookies.txt
