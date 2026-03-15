@@ -1,4 +1,4 @@
-import yt_dlp
+import yt_dlp, shutil, os
 import os
 import tempfile
 import urllib.parse
@@ -6,6 +6,12 @@ from fastapi import FastAPI
 from fastapi.responses import StreamingResponse, JSONResponse
 from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
+
+secret_cookie="/etc/secrets/cookies.txt"
+local_cookie="/tmp/cookies.txt"
+
+if os.path.exists(secret_cookie):
+    shutil.copy(secret_cookie,local_cookie)
 
 app = FastAPI()
 
@@ -50,7 +56,7 @@ def download(data: Data):
     "format": fmt,
     "outtmpl": os.path.join(tmpdir, "%(title)s.%(ext)s"),
     "merge_output_format": "mp4",
-    "cookiefile":"/etc/secrets/cookies.txt",
+    "cookiefile":local_cookie,
     "quiet": True,
     "extractor_args": {
         "youtube": {
