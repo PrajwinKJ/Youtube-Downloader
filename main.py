@@ -50,6 +50,7 @@ def download(data: Data):
     "format": fmt,
     "outtmpl": os.path.join(tmpdir, "%(title)s.%(ext)s"),
     "merge_output_format": "mp4",
+    "cookiefile":"cookies.txt",
     "quiet": True,
     "extractor_args": {
         "youtube": {
