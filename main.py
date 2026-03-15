@@ -60,7 +60,7 @@ def download(data: Data):
     "quiet": True,
     "extractor_args": {
         "youtube": {
-            "player_client": ["android"]
+            "player_client": ["web", "default", "ios"]
         }
     },
     "http_headers": {
